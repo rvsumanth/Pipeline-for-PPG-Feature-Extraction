@@ -49,7 +49,7 @@ INPUT_CSV = DATA_DIR / "all_patients_ppg_2.csv"
 OUTPUT_CSV = OUTPUT_DIR / "ppg_features_final.csv"
 CHECKPOINT_FILE = CHECKPOINT_DIR / "processing_checkpoint.pkl"
 ERROR_LOG_CSV = OUTPUT_DIR / "error_log.csv"
-
+FINAL_OUTPUT_CSV = OUTPUT_DIR / "ppg_features_cleaned_uniform.csv"
 
 # =========================
 # Feature Extraction Configuration

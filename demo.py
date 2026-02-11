@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from typing import Optional
 
-from config import OUTPUT_CSV, get_logger
+from config import FINAL_OUTPUT_CSV, OUTPUT_CSV, get_logger
 
 logger = get_logger(__name__)
 
@@ -245,8 +245,14 @@ def main():
     print("="*60)
     
     # Initialize analyzer
-    analyzer = FeatureAnalyzer(OUTPUT_CSV)
-    
+    opt = int(input('Select feature Extraction results to see \n 1. Extracted features \n 2. Cleaned Extracted features: '))
+    if opt==1:
+        analyzer = FeatureAnalyzer(OUTPUT_CSV)
+    elif opt == 2:
+         analyzer = FeatureAnalyzer(FINAL_OUTPUT_CSV)
+    else:
+            print('Invalid Option')
+
     # Load data
     if not analyzer.load_data():
         print("❌ Failed to load data")
@@ -260,14 +266,22 @@ def main():
     # Optional: Create visualization
     try:
         print("\nGenerating visualizations...")
-        analyzer.visualize_features(save_path=Path("output/feature_distributions.png"))
+        if opt == 1:
+            analyzer.visualize_features(save_path=Path("output/Extracted_feature_distributions.png"))
+        elif opt ==2:
+            analyzer.visualize_features(save_path=Path("output/Extracted_feature_Cleaned_distributions.png"))
+        
+
     except Exception as e:
         print(f"⚠ Visualization skipped: {e}")
     
     # Export report
     try:
         print("\nExporting summary report...")
-        analyzer.export_summary_report(Path("output/analysis_report.txt"))
+        if opt ==1:
+            analyzer.export_summary_report(Path("output/Extraction_analysis_report.txt"))
+        elif opt == 2:
+            analyzer.export_summary_report(Path("output/Cleaned_Extraction_analysis_report.txt"))
     except Exception as e:
         print(f"⚠ Report export failed: {e}")
     
