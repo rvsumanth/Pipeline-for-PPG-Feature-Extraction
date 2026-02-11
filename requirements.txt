@@ -1,0 +1,39 @@
+# requirements.txt
+# PPG Feature Extraction Pipeline Dependencies
+
+# Core dependencies
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<3.0.0
+scipy>=1.7.0,<2.0.0
+
+# Signal processing and feature extraction
+neurokit2>=0.2.0
+pyPPG>=1.0.0
+
+# Progress and logging
+tqdm>=4.62.0
+coloredlogs>=15.0
+
+# Parallel processing
+joblib>=1.1.0
+
+# Optional: Data validation
+pydantic>=1.9.0
+
+# Optional: Visualization (for debugging/analysis)
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# Optional: Advanced signal processing
+pywavelets>=1.1.0
+
+# Machine learning and preprocessing
+scikit-learn>=1.0.0
+imbalanced-learn>=0.9.0
+
+# Development dependencies (optional)
+pytest>=7.0.0
+pytest-cov>=3.0.0
+black>=22.0.0
+flake8>=4.0.0
+mypy>=0.950
